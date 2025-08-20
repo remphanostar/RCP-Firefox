@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>RCP - Right Click Prompt</title>
+  <style>
+    body { 
+      width: 350px; 
+      padding: 15px; 
+      font-family: sans-serif;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .selected-text {
+      width: 100%;
+      height: 80px;
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      resize: vertical;
+    }
+    .btn {
+      background: #EF4444;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn:hover {
+      background: #DC2626;
+    }
+    .prompt-list {
+      margin-top: 20px;
+    }
+    .prompt-item {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    .prompt-title {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .prompt-content {
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3>RCP - Right Click Prompt</h3>
+  </div>
+  <textarea id="selectedText" class="selected-text" placeholder="Select text and right-click to save..."></textarea>
+  <button id="saveBtn" class="btn">Save Prompt</button>
+  
+  <div id="promptList" class="prompt-list"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

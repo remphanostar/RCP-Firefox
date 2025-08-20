@@ -1,39 +1,48 @@
 {
-   "action": {
-      "default_icon": {
-         "128": "src/assets/icon128.png",
-         "16": "src/assets/icon16.png",
-         "48": "src/assets/icon48.png"
-      },
-      "default_popup": "src/popup.html"
-   },
-   "author": "RCP Team",
-   "background": {
-      "service_worker": "service-worker-loader.js",
-      "type": "module"
-   },
-   "content_scripts": [ {
-      "js": [ "assets/floatingIcon.ts-loader-B1JYmALs.js" ],
-      "matches": [ "\u003Call_urls>" ],
-      "run_at": "document_end"
-   } ],
-   "description": "Boost AI productivity: Save, organize, and reuse your best prompts with one click. Never lose a brilliant prompt again!",
-   "homepage_url": "https://rightclickprompt.com",
-   "icons": {
-      "128": "src/assets/icon128.png",
+  "manifest_version": 2,
+  "name": "RCP (Right-Click Prompt): AI Prompt Manager",
+  "version": "1.29.0",
+  "description": "Boost AI productivity: Save, organize, and reuse your best prompts with one click. Never lose a brilliant prompt again!",
+  "homepage_url": "https://rightclickprompt.com",
+  "author": "RCP Team",
+  "icons": {
+    "16": "src/assets/icon16.png",
+    "48": "src/assets/icon48.png",
+    "128": "src/assets/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "clipboardWrite",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_action": {
+    "default_icon": {
       "16": "src/assets/icon16.png",
-      "48": "src/assets/icon48.png"
-   },
-   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu3Z3Pi9TSBlCqyNS6aIj8wgXj9yBz+l1NiKkfpWLq6S3UuLhA/1ZQaZ8jrsYP07T+cITazAHT35DlGMnPyfPgNODTpZRUHeF9osf1O8TBDqAz/fgyOESMvClbw5kUuf739O9mdDPmJyLrPV7Ik7h/TrKbTrnCNZD90Kp+cc44jDYFpGZOCpZ1BA9V22naHbkah6ZETJgrDgyPR81MVxKDkGq5NNE+1AEAMB+SMnygJbjiJFDOO70ffiowiHhNzsETerjAfY/d/M4+Tqg+TdumEnmYe0YhYJa28A957bFS2yNUCL5bnlk/bErSqijM1hbbGxnWs5CYG3ZYIHNiFMeSQIDAQAB",
-   "manifest_version": 3,
-   "name": "RCP (Right-Click Prompt): AI Prompt Manager",
-   "optional_permissions": [ "activeTab", "scripting" ],
-   "permissions": [ "storage", "contextMenus", "clipboardWrite" ],
-   "update_url": "https://clients2.google.com/service/update2/crx",
-   "version": "1.29.0",
-   "web_accessible_resources": [ {
-      "matches": [ "\u003Call_urls>" ],
-      "resources": [ "assets/floatingIcon.ts-CJpmuZwW.js" ],
-      "use_dynamic_url": false
-   } ]
+      "48": "src/assets/icon48.png",
+      "128": "src/assets/icon128.png"
+    },
+    "default_popup": "src/popup.html",
+    "default_title": "RCP - Right Click Prompt"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    "assets/floatingIcon.ts-CJpmuZwW.js"
+  ],
+  "applications": {
+    "gecko": {
+      "id": "rcp-firefox@example.com",
+      "strict_min_version": "78.0"
+    }
+  }
 }
