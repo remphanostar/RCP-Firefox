@@ -5,60 +5,229 @@
   <title>RCP - Right Click Prompt</title>
   <style>
     body { 
-      width: 350px; 
+      width: 400px; 
+      max-height: 600px;
       padding: 15px; 
       font-family: sans-serif;
+      overflow-y: auto;
     }
     .header {
       text-align: center;
-      margin-bottom: 15px;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #EF4444;
     }
-    .selected-text {
-      width: 100%;
-      height: 80px;
-      margin-bottom: 10px;
-      padding: 8px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      resize: vertical;
+    .header h2 {
+      margin: 0;
+      color: #333;
+      font-size: 18px;
+    }
+    .header p {
+      margin: 5px 0 0 0;
+      color: #666;
+      font-size: 12px;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
     }
     .btn {
       background: #EF4444;
       color: white;
       border: none;
-      padding: 8px 16px;
-      border-radius: 4px;
+      padding: 10px 16px;
+      border-radius: 6px;
       cursor: pointer;
-      width: 100%;
+      font-size: 14px;
+      font-weight: 500;
+      flex: 1;
+      transition: background-color 0.2s ease;
     }
     .btn:hover {
       background: #DC2626;
     }
-    .prompt-list {
-      margin-top: 20px;
+    .btn-secondary {
+      background: #6B7280;
+    }
+    .btn-secondary:hover {
+      background: #4B5563;
+    }
+    .folder-item {
+      margin-bottom: 20px;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .folder-header {
+      background: #F9FAFB;
+      padding: 12px 15px;
+      border-bottom: 1px solid #E5E7EB;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .folder-name {
+      margin: 0;
+      color: #374151;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .folder-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-add-prompt {
+      background: #10B981;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-add-prompt:hover {
+      background: #059669;
+    }
+    .btn-delete-folder {
+      background: #EF4444;
+      color: white;
+      border: none;
+      padding: 6px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-delete-folder:hover {
+      background: #DC2626;
+    }
+    .prompt-container {
+      padding: 15px;
+    }
+    .no-prompts {
+      color: #6B7280;
+      font-style: italic;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
     }
     .prompt-item {
-      padding: 10px;
-      border-bottom: 1px solid #eee;
+      background: white;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
     }
     .prompt-title {
-      font-weight: bold;
-      margin-bottom: 5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+      font-size: 14px;
     }
     .prompt-content {
-      font-size: 14px;
-      color: #666;
+      color: #6B7280;
+      font-size: 13px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .prompt-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-copy {
+      background: #3B82F6;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-copy:hover {
+      background: #2563EB;
+    }
+    .btn-delete-prompt {
+      background: #EF4444;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-delete-prompt:hover {
+      background: #DC2626;
+    }
+    .prompt-timestamp {
+      font-size: 11px;
+      color: #9CA3AF;
+      font-style: italic;
+    }
+    .empty-state {
+      text-align: center;
+      color: #6B7280;
+      padding: 40px 20px;
+    }
+    .empty-state h3 {
+      margin: 0 0 10px 0;
+      color: #374151;
+    }
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 500;
+      z-index: 10000;
+      max-width: 300px;
+      word-wrap: break-word;
+      animation: slideIn 0.3s ease-out;
+    }
+    .notification-success {
+      background-color: #10B981;
+    }
+    .notification-error {
+      background-color: #EF4444;
+    }
+    .notification-info {
+      background-color: #3B82F6;
+    }
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
     }
   </style>
 </head>
 <body>
   <div class="header">
-    <h3>RCP - Right Click Prompt</h3>
+    <h2>RCP - Right Click Prompt</h2>
+    <p>Organize and access your AI prompts instantly</p>
   </div>
-  <textarea id="selectedText" class="selected-text" placeholder="Select text and right-click to save..."></textarea>
-  <button id="saveBtn" class="btn">Save Prompt</button>
   
-  <div id="promptList" class="prompt-list"></div>
+  <div class="action-buttons">
+    <button id="addFolderBtn" class="btn">+ New Folder</button>
+    <button id="addPromptBtn" class="btn btn-secondary">+ New Prompt</button>
+    <button id="discoverBtn" class="btn btn-secondary">🔍 Discover</button>
+  </div>
+  
+  <div id="folderList">
+    <!-- Folders and prompts will be loaded here -->
+  </div>
   
   <script src="popup.js"></script>
 </body>

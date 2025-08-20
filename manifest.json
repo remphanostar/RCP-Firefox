@@ -26,7 +26,7 @@
       "48": "src/assets/icon48.png",
       "128": "src/assets/icon128.png"
     },
-    "default_popup": "src/popup.html",
+    "default_popup": "popup.html",
     "default_title": "RCP - Right Click Prompt"
   },
   "content_scripts": [
