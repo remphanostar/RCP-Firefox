@@ -37,7 +37,10 @@
     }
   ],
   "web_accessible_resources": [
-    "assets/floatingIcon.ts-CJpmuZwW.js"
+    "assets/floatingIcon.ts-CJpmuZwW.js",
+    "category-selector.js",
+    "full-ui.html",
+    "full-ui.js"
   ],
   "applications": {
     "gecko": {
