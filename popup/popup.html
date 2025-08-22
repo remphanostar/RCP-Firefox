@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompt Master Pro</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="themes/dark.css" id="theme-css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo">🤖</div>
+          <div class="title-section">
+            <h1>AI Prompt Master Pro</h1>
+            <p class="subtitle">Ultimate AI Prompt Management</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="settings-btn" title="Settings">
+            ⚙️
+          </button>
+          <button class="icon-btn" id="minimize-btn" title="Minimize">
+            ➖
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stats-info">
+        <span id="folder-count">0 folders</span>
+        <span class="separator">•</span>
+        <span id="prompt-count">0 prompts</span>
+        <span class="separator">•</span>
+        <span id="platform-info">Universal</span>
+      </div>
+      <div class="view-controls">
+        <button class="view-btn" id="compact-view-btn" title="Compact View">
+          📋
+        </button>
+        <button class="view-btn" id="card-view-btn" title="Card View">
+          🃏
+        </button>
+        <button class="view-btn" id="list-view-btn" title="List View">
+          📝
+        </button>
+      </div>
+    </div>
+
+    <!-- Search and Filter Bar -->
+    <div class="search-bar">
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" placeholder="Search prompts, folders, tags...">
+        <button class="search-btn" id="search-btn">
+          🔍
+        </button>
+      </div>
+      <div class="filter-controls">
+        <select id="platform-filter" class="filter-select">
+          <option value="">All Platforms</option>
+          <option value="universal">Universal</option>
+          <option value="chatgpt">ChatGPT</option>
+          <option value="claude">Claude</option>
+          <option value="gemini">Gemini</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="civitai">CivitAI</option>
+          <option value="novelai">NovelAI</option>
+        </select>
+        <select id="tag-filter" class="filter-select">
+          <option value="">All Tags</option>
+        </select>
+        <button class="filter-btn" id="advanced-filter-btn">
+          🎛️
+        </button>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-bar">
+      <button class="action-btn primary" id="create-folder-btn">
+        📁 New Folder
+      </button>
+      <button class="action-btn primary" id="create-prompt-btn">
+        ✨ New Prompt
+      </button>
+      <button class="action-btn secondary" id="import-btn">
+        📥 Import
+      </button>
+      <button class="action-btn secondary" id="export-btn">
+        📤 Export
+      </button>
+      <button class="action-btn secondary" id="ai-optimize-btn">
+        🧠 AI Optimize
+      </button>
+      <button class="action-btn secondary" id="generate-prompt-btn">
+        🎲 Generate
+      </button>
+      <button class="action-btn accent" id="quick-paste-btn">
+        📋 Quick Paste
+      </button>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h3>Folders</h3>
+          <button class="icon-btn" id="refresh-folders-btn" title="Refresh">
+            🔄
+          </button>
+        </div>
+        <div class="folder-tree" id="folder-tree">
+          <!-- Folders will be loaded here -->
+        </div>
+        <div class="sidebar-actions">
+          <button class="sidebar-btn" id="collapse-all-btn">
+            📁 Collapse All
+          </button>
+          <button class="sidebar-btn" id="expand-all-btn">
+            📂 Expand All
+          </button>
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <main class="content-area">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="welcome-screen">
+          <div class="welcome-content">
+            <div class="welcome-icon">🤖</div>
+            <h2>Welcome to AI Prompt Master Pro</h2>
+            <p>The ultimate AI prompt management solution with multi-platform support, advanced automation, and AI-powered optimization.</p>
+            <div class="welcome-features">
+              <div class="feature-item">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-text">
+                  <h4>Smart Organization</h4>
+                  <p>Organize prompts in nested folders with tags and metadata</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">🌐</div>
+                <div class="feature-text">
+                  <h4>Multi-Platform</h4>
+                  <p>Works with ChatGPT, Claude, Gemini, DeepSeek, and more</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">🧠</div>
+                <div class="feature-text">
+                  <h4>AI-Powered</h4>
+                  <p>Optimize and generate prompts with AI assistance</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-text">
+                  <h4>Automation</h4>
+                  <p>Auto-save, batch operations, and scheduled tasks</p>
+                </div>
+              </div>
+            </div>
+            <div class="welcome-actions">
+              <button class="welcome-btn primary" id="get-started-btn">
+                Get Started
+              </button>
+              <button class="welcome-btn secondary" id="tour-btn">
+                Take Tour
+              </button>
+              <button class="welcome-btn secondary" id="import-sample-btn">
+                Import Sample Data
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Folder View -->
+        <div id="folder-view" class="folder-view" style="display: none;">
+          <div class="folder-header">
+            <div class="folder-info">
+              <h2 id="current-folder-name">All Prompts</h2>
+              <p id="current-folder-description">All prompts in your library</p>
+            </div>
+            <div class="folder-actions">
+              <button class="icon-btn" id="folder-settings-btn" title="Folder Settings">
+                ⚙️
+              </button>
+              <button class="icon-btn" id="folder-edit-btn" title="Edit Folder">
+                ✏️
+              </button>
+            </div>
+          </div>
+          <div class="prompts-container" id="prompts-container">
+            <!-- Prompts will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Prompt Editor -->
+        <div id="prompt-editor" class="prompt-editor" style="display: none;">
+          <div class="editor-header">
+            <div class="editor-info">
+              <h2 id="editor-title">New Prompt</h2>
+              <p id="editor-subtitle">Create or edit prompt</p>
+            </div>
+            <div class="editor-actions">
+              <button class="icon-btn" id="editor-preview-btn" title="Preview">
+                👁️
+              </button>
+              <button class="icon-btn" id="editor-variables-btn" title="Variables">
+                📝
+              </button>
+              <button class="icon-btn" id="editor-settings-btn" title="Settings">
+                ⚙️
+              </button>
+            </div>
+          </div>
+          <div class="editor-content">
+            <div class="editor-form">
+              <div class="form-group">
+                <label for="prompt-title">Title</label>
+                <input type="text" id="prompt-title" class="form-input" placeholder="Enter prompt title...">
+              </div>
+              <div class="form-group">
+                <label for="prompt-description">Description</label>
+                <input type="text" id="prompt-description" class="form-input" placeholder="Brief description...">
+              </div>
+              <div class="form-group">
+                <label for="prompt-folder">Folder</label>
+                <select id="prompt-folder" class="form-select">
+                  <option value="">Select folder...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prompt-platform">Platform</label>
+                <select id="prompt-platform" class="form-select">
+                  <option value="universal">Universal</option>
+                  <option value="chatgpt">ChatGPT</option>
+                  <option value="claude">Claude</option>
+                  <option value="gemini">Gemini</option>
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="civitai">CivitAI</option>
+                  <option value="novelai">NovelAI</option>
+                  <option value="pixai">PixAI</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prompt-tags">Tags</label>
+                <input type="text" id="prompt-tags" class="form-input" placeholder="Enter tags separated by commas...">
+              </div>
+              <div class="form-group">
+                <label for="prompt-content">Content</label>
+                <textarea id="prompt-content" class="form-textarea" rows="10" placeholder="Enter prompt content..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="prompt-variables">Variables (JSON)</label>
+                <textarea id="prompt-variables" class="form-textarea" rows="4" placeholder='[{"name": "variable_name", "type": "text", "default": "", "required": false}]'></textarea>
+              </div>
+            </div>
+            <div class="editor-preview" id="editor-preview">
+              <h3>Preview</h3>
+              <div class="preview-content" id="preview-content">
+                <!-- Preview will be shown here -->
+              </div>
+            </div>
+          </div>
+          <div class="editor-footer">
+            <div class="editor-status" id="editor-status">
+              Ready
+            </div>
+            <div class="editor-buttons">
+              <button class="btn secondary" id="editor-cancel-btn">
+                Cancel
+              </button>
+              <button class="btn secondary" id="editor-draft-btn">
+                💾 Save Draft
+              </button>
+              <button class="btn primary" id="editor-save-btn">
+                ✅ Save Prompt
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div id="settings-panel" class="settings-panel" style="display: none;">
+          <div class="settings-header">
+            <h2>Settings</h2>
+            <button class="icon-btn" id="close-settings-btn" title="Close">
+              ✖️
+            </button>
+          </div>
+          <div class="settings-content">
+            <div class="settings-section">
+              <h3>General</h3>
+              <div class="setting-item">
+                <label for="theme-select">Theme</label>
+                <select id="theme-select" class="form-select">
+                  <option value="dark">Dark</option>
+                  <option value="light">Light</option>
+                  <option value="auto">Auto</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label for="language-select">Language</label>
+                <select id="language-select" class="form-select">
+                  <option value="en">English</option>
+                  <option value="zh">中文</option>
+                  <option value="es">Español</option>
+                  <option value="fr">Français</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="settings-section">
+              <h3>Automation</h3>
+              <div class="setting-item">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="auto-save-checkbox">
+                  <span>Auto-save drafts</span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="auto-paste-checkbox">
+                  <span>Auto-paste prompts</span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="floating-icon-checkbox">
+                  <span>Show floating icon</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="settings-section">
+              <h3>AI Integration</h3>
+              <div class="setting-item">
+                <label for="ai-provider-select">AI Provider</label>
+                <select id="ai-provider-select" class="form-select">
+                  <option value="openai">OpenAI</option>
+                  <option value="anthropic">Anthropic</option>
+                  <option value="google">Google</option>
+                  <option value="local">Local AI</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label for="ai-api-key">API Key</label>
+                <input type="password" id="ai-api-key" class="form-input" placeholder="Enter API key...">
+              </div>
+            </div>
+            
+            <div class="settings-section">
+              <h3>Data Management</h3>
+              <div class="setting-item">
+                <button class="btn secondary" id="export-data-btn">
+                  📤 Export All Data
+                </button>
+              </div>
+              <div class="setting-item">
+                <button class="btn secondary" id="import-data-btn">
+                  📥 Import Data
+                </button>
+              </div>
+              <div class="setting-item">
+                <button class="btn danger" id="clear-data-btn">
+                  🗑️ Clear All Data
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-info">
+        <span id="status-text">Ready</span>
+      </div>
+      <div class="status-actions">
+        <button class="icon-btn" id="help-btn" title="Help">
+          ❓
+        </button>
+        <button class="icon-btn" id="feedback-btn" title="Feedback">
+          💬
+        </button>
+        <button class="icon-btn" id="about-btn" title="About">
+          ℹ️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="import-file-input" style="display: none;" accept=".json,.csv,.md" multiple>
+  <input type="file" id="import-data-input" style="display: none;" accept=".json">
+
+  <!-- Modals -->
+  <div id="modal-overlay" class="modal-overlay" style="display: none;">
+    <div id="modal-container" class="modal-container">
+      <!-- Modal content will be loaded here -->
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../lib/storage-manager.js"></script>
+  <script src="../lib/ai-integration.js"></script>
+  <script src="../lib/platform-adapters.js"></script>
+  <script src="../lib/automation-engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

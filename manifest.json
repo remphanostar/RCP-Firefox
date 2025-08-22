@@ -1,51 +1,91 @@
 {
-  "manifest_version": 2,
-  "name": "RCP (Right-Click Prompt): AI Prompt Manager",
-  "version": "1.29.0",
-  "description": "Boost AI productivity: Save, organize, and reuse your best prompts with one click. Never lose a brilliant prompt again!",
-  "homepage_url": "https://rightclickprompt.com",
-  "author": "RCP Team",
+  "manifest_version": 3,
+  "name": "AI Prompt Master Pro - Ultimate Extension",
+  "version": "2.0.0",
+  "description": "The ultimate AI prompt manager with multi-platform support, advanced automation, and AI-powered optimization",
+  "homepage_url": "https://promptmaster.pro",
+  "author": "AI Prompt Master Team",
   "icons": {
-    "16": "src/assets/icon16.png",
-    "48": "src/assets/icon48.png",
-    "128": "src/assets/icon128.png"
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
   },
   "permissions": [
     "storage",
     "contextMenus",
     "clipboardWrite",
     "activeTab",
-    "scripting"
+    "scripting",
+    "tabs",
+    "downloads",
+    "notifications",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "<all_urls>"
   ],
   "background": {
-    "scripts": ["background.js"]
+    "service_worker": "background.js"
   },
-  "browser_action": {
+  "action": {
     "default_icon": {
-      "16": "src/assets/icon16.png",
-      "48": "src/assets/icon48.png",
-      "128": "src/assets/icon128.png"
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
     },
-    "default_popup": "popup.html",
-    "default_title": "RCP - Right Click Prompt"
+    "default_popup": "popup/popup.html",
+    "default_title": "AI Prompt Master Pro"
   },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content-script.js"],
+      "js": ["content/content-script.js"],
       "run_at": "document_end"
     }
   ],
   "web_accessible_resources": [
-    "assets/floatingIcon.ts-CJpmuZwW.js",
-    "category-selector.js",
-    "full-ui.html",
-    "full-ui.js"
+    {
+      "resources": [
+        "popup/themes/*.css",
+        "assets/icons/*.svg",
+        "assets/sounds/*.mp3",
+        "lib/injectors/*.js",
+        "data/platforms/*.json"
+      ],
+      "matches": ["<all_urls>"]
+    }
   ],
-  "applications": {
+  "options_ui": {
+    "page": "popup/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "open-popup": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+P",
+        "mac": "Command+Shift+P"
+      },
+      "description": "Open AI Prompt Master Pro"
+    },
+    "quick-paste": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+V",
+        "mac": "Command+Shift+V"
+      },
+      "description": "Quick paste last used prompt"
+    },
+    "save-prompt": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Save selection as prompt"
+    }
+  },
+  "browser_specific_settings": {
     "gecko": {
-      "id": "rcp-firefox@example.com",
-      "strict_min_version": "78.0"
+      "id": "ai-prompt-master-pro@example.com",
+      "strict_min_version": "109.0"
     }
   }
 }
